@@ -1,0 +1,391 @@
+:root {
+  /* 核心配色：奢华白 × 竞技黄 */
+  --dt-bg: #FAFAF7;
+  --dt-surface: #FFFFFF;
+  --dt-surface-soft: #F4F3EF;
+  --dt-ink: #20201E;
+  --dt-ink-muted: #77766F;
+  --dt-yellow: #F2D34F;
+  --dt-yellow-deep: #E8C43D;
+  --dt-yellow-soft: #FFF6CF;
+  --dt-yellow-glow: rgba(242, 211, 79, 0.28);
+
+  /* 圆角与柔和阴影（无硬边框） */
+  --dt-radius-xl: 28px;
+  --dt-radius-lg: 22px;
+  --dt-radius-md: 16px;
+  --dt-radius-pill: 999px;
+  --dt-shadow-soft: 0 10px 30px rgba(32, 32, 30, 0.045), 0 2px 8px rgba(32, 32, 30, 0.025);
+  --dt-shadow-hover: 0 18px 42px rgba(32, 32, 30, 0.075), 0 4px 14px rgba(32, 32, 30, 0.035);
+  --dt-shadow-champion: 0 18px 46px rgba(232, 196, 61, 0.22), 0 6px 18px rgba(32, 32, 30, 0.05);
+
+  /* 映射 VitePress 默认变量 */
+  --vp-c-bg: var(--dt-bg);
+  --vp-c-bg-soft: var(--dt-surface-soft);
+  --vp-c-bg-alt: #F6F5F0;
+  --vp-c-bg-elv: var(--dt-surface);
+  --vp-c-text-1: var(--dt-ink);
+  --vp-c-text-2: #4A4944;
+  --vp-c-text-3: var(--dt-ink-muted);
+  --vp-c-brand-1: #9D7F0E;
+  --vp-c-brand-2: #B99714;
+  --vp-c-brand-3: var(--dt-yellow-deep);
+  --vp-c-brand-soft: var(--dt-yellow-soft);
+  --vp-c-divider: rgba(32, 32, 30, 0.06);
+  --vp-font-family-base: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --vp-nav-height: 70px;
+}
+
+/* 强制浅色奢华白基调，避免暗黑突兀 */
+html, body {
+  background-color: var(--dt-bg) !important;
+  color: var(--dt-ink);
+  font-family: var(--vp-font-family-base);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* 隐藏 VitePress 默认切换深色按钮（保持独立奢华白视觉系统） */
+.VPSwitchAppearance, .appearance {
+  display: none !important;
+}
+
+/* 导航栏：悬浮透明暖白，无硬分割线 */
+.VPNavBar {
+  background: rgba(250, 250, 247, 0.88) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: none !important;
+  box-shadow: 0 4px 20px rgba(32, 32, 30, 0.03);
+}
+
+.VPNavBar .divider {
+  display: none !important;
+}
+
+.VPNavBarTitle .title {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--dt-ink);
+  font-size: 18px;
+}
+
+.VPNavBarTitle .logo {
+  height: 30px;
+  border-radius: 9px;
+}
+
+.VPNavBarMenuLink {
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--dt-ink) !important;
+  transition: color 0.2s ease, background-color 0.2s ease;
+  padding: 0 12px !important;
+}
+
+.VPNavBarMenuLink:hover,
+.VPNavBarMenuLink.active {
+  color: #8A6F00 !important;
+}
+
+.VPNavBarMenuGroup .button {
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--dt-ink) !important;
+}
+
+/* 通用容器 */
+.dt-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+.dt-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 果冻柔光卡片 */
+.dt-card {
+  background: var(--dt-surface);
+  border-radius: var(--dt-radius-xl);
+  box-shadow: var(--dt-shadow-soft);
+  padding: 28px;
+  border: none;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.dt-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--dt-shadow-hover);
+}
+
+.dt-card-champion {
+  background: linear-gradient(145deg, #FFFDF2 0%, #FFF6CF 100%);
+  box-shadow: var(--dt-shadow-champion);
+}
+
+.dt-card-podium-2 {
+  background: linear-gradient(145deg, #FFFFFF 0%, #FFFBEB 100%);
+  box-shadow: var(--dt-shadow-soft);
+}
+
+.dt-card-podium-3 {
+  background: linear-gradient(145deg, #FFFFFF 0%, #FCFBF5 100%);
+  box-shadow: var(--dt-shadow-soft);
+}
+
+/* 按钮 */
+.dt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--dt-radius-pill);
+  padding: 12px 22px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none !important;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.dt-btn:hover {
+  transform: translateY(-1px);
+}
+
+.dt-btn:active {
+  transform: translateY(0);
+}
+
+.dt-btn-primary {
+  background: var(--dt-yellow);
+  color: var(--dt-ink) !important;
+  box-shadow: 0 8px 20px rgba(232, 196, 61, 0.32);
+}
+
+.dt-btn-primary:hover {
+  background: var(--dt-yellow-deep);
+  box-shadow: 0 10px 26px rgba(232, 196, 61, 0.42);
+}
+
+.dt-btn-secondary {
+  background: var(--dt-surface);
+  color: var(--dt-ink) !important;
+  box-shadow: var(--dt-shadow-soft);
+}
+
+.dt-btn-secondary:hover {
+  background: var(--dt-surface-soft);
+}
+
+.dt-btn-ghost {
+  background: var(--dt-surface-soft);
+  color: var(--dt-ink) !important;
+}
+
+.dt-btn-ghost:hover {
+  background: var(--dt-yellow-soft);
+}
+
+.dt-btn-sm {
+  padding: 9px 16px;
+  font-size: 13.5px;
+}
+
+/* 徽章 / Pill */
+.dt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--dt-radius-pill);
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--dt-surface-soft);
+  color: var(--dt-ink-muted);
+  white-space: nowrap;
+}
+
+.dt-pill-yellow {
+  background: var(--dt-yellow);
+  color: var(--dt-ink);
+}
+
+.dt-pill-soft-yellow {
+  background: var(--dt-yellow-soft);
+  color: #6B5500;
+}
+
+.dt-pill-ok {
+  background: #EDF7EE;
+  color: #246331;
+}
+
+.dt-pill-dark {
+  background: var(--dt-ink);
+  color: #FFFFFF;
+}
+
+/* 标题与文本层级 */
+.dt-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #7A6200;
+  background: var(--dt-yellow-soft);
+  padding: 6px 14px;
+  border-radius: var(--dt-radius-pill);
+}
+
+.dt-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.dt-section-title {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  font-size: clamp(24px, 3vw, 32px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em;
+  color: var(--dt-ink);
+  line-height: 1.25;
+}
+
+.dt-section-sub {
+  margin: 6px 0 0;
+  font-size: 15px;
+  color: var(--dt-ink-muted);
+  line-height: 1.6;
+}
+
+/* 排名数字 */
+.dt-rank-num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+/* 文档文章阅读优化 */
+.vp-doc {
+  max-width: 780px;
+  margin: 0 auto;
+  line-height: 1.82;
+  font-size: 16px;
+  color: #2B2B27;
+}
+
+.vp-doc h1 {
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  margin-bottom: 18px;
+}
+
+.vp-doc h2 {
+  border-top: none !important;
+  margin-top: 40px;
+  padding-top: 8px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.vp-doc h3 {
+  font-size: 19px;
+  font-weight: 700;
+  margin-top: 28px;
+}
+
+.vp-doc blockquote {
+  border-left: 4px solid var(--dt-yellow);
+  background: var(--dt-yellow-soft);
+  padding: 14px 18px;
+  border-radius: 0 var(--dt-radius-md) var(--dt-radius-md) 0;
+  color: #3D3822;
+}
+
+.vp-doc table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--dt-radius-md);
+  overflow: hidden;
+  box-shadow: var(--dt-shadow-soft);
+  background: var(--dt-surface);
+  width: 100%;
+  display: table;
+}
+
+.vp-doc th {
+  background: var(--dt-surface-soft);
+  color: var(--dt-ink);
+  font-weight: 700;
+  border: none !important;
+  padding: 12px 16px;
+}
+
+.vp-doc td {
+  border: none !important;
+  border-top: 1px solid rgba(32, 32, 30, 0.05) !important;
+  padding: 12px 16px;
+  background: var(--dt-surface);
+}
+
+.vp-doc tr:nth-child(2n) td {
+  background: #FCFBF8;
+}
+
+/* 自定义 Page 模式取消默认 padding 限制 */
+.VPContent.is-home,
+.VPDoc.dt-full-width .container {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+/* 页脚柔化 */
+.VPFooter {
+  background: var(--dt-surface) !important;
+  border-top: none !important;
+  box-shadow: 0 -8px 28px rgba(32, 32, 30, 0.025);
+  padding: 36px 24px !important;
+}
+
+.VPFooter .message,
+.VPFooter .copyright {
+  color: var(--dt-ink-muted) !important;
+  font-size: 13.5px !important;
+  line-height: 1.7;
+}
+
+/* 减少动态效果 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .dt-page {
+    padding: 20px 16px 64px;
+  }
+  .dt-card {
+    padding: 20px;
+    border-radius: 22px;
+  }
+}

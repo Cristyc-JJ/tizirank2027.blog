@@ -1,0 +1,22 @@
+{
+  "name": "tizirank2027.blog",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs && pagefind --site docs/.vitepress/dist && node scripts/postbuild.js",
+    "docs:preview": "vitepress preview docs",
+    "build": "npm run docs:build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "pagefind": "^1.6.0",
+    "sitemap": "^10.0.0",
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.48"
+  }
+}

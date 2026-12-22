@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tizirank2027.blog/sitemap.xml
