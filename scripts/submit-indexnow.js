@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 const HOST = 'tizirank2027.blog';
-const KEY = 'bf3292181cd945b3953993dfd4a7900f';
+const KEY = 'eb7a62043fe449888c96373073972bbf';
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 const SITEMAP_PATH = path.join(__dirname, '..', 'docs', '.vitepress', 'dist', 'sitemap.xml');
 
