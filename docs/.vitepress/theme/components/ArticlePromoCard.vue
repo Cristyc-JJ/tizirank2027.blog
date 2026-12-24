@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BRANDS } from '../../data/brands';
+import { BRANDS, handleRegisterClick } from '../../data/brands';
 
 const edge = BRANDS[0];
 </script>
@@ -18,7 +18,7 @@ const edge = BRANDS[0];
         </div>
       </div>
       <div class="ep-actions">
-        <a :href="edge.registerUrl" target="_blank" rel="nofollow sponsored noopener" class="dt-btn dt-btn-primary dt-btn-sm">
+        <a :href="edge.registerUrl" target="_blank" rel="nofollow sponsored noopener" class="dt-btn dt-btn-primary dt-btn-sm" @click="handleRegisterClick($event, edge)" @auxclick="handleRegisterClick($event, edge)">
           前往官方注册入口
         </a>
         <a :href="`/brands/${edge.slug}/`" class="dt-btn dt-btn-secondary dt-btn-sm">

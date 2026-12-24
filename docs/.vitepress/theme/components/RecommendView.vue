@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BRANDS } from '../../data/brands';
+import { BRANDS, handleRegisterClick } from '../../data/brands';
 import DemandMatcher from './DemandMatcher.vue';
 
 const champion = BRANDS[0];
@@ -38,7 +38,7 @@ const scenarios = [
           本站目前唯一公开完成核心套餐核验的合作主推品牌。明确区分 <strong>限时体验月付 15元/月</strong> 与 <strong>年付优惠折算参考 5.9元/月（45GB/月，需使用指定优惠券）</strong>。最终实付金额以官方结账页面为准。
         </p>
         <div class="feat-actions">
-          <a :href="champion.registerUrl" target="_blank" rel="nofollow sponsored noopener" class="dt-btn dt-btn-primary">前往官方注册入口</a>
+          <a :href="champion.registerUrl" target="_blank" rel="nofollow sponsored noopener" class="dt-btn dt-btn-primary" @click="handleRegisterClick($event, champion)" @auxclick="handleRegisterClick($event, champion)">前往官方注册入口</a>
           <a :href="`/brands/${champion.slug}/`" class="dt-btn dt-btn-secondary">查看品牌档案</a>
         </div>
       </div>

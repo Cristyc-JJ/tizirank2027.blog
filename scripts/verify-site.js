@@ -36,9 +36,11 @@ for (const file of htmlFiles) {
   }
 }
 
-// Verify all 12 exact affiliate URLs appear in built output
+// Verify all exact affiliate URLs appear in built output
 const expectedUrls = [
-  'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+  'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9',
+  'https://vip03.edgenovaaff.cc/#/register?code=WWiIvxL9',
+  'https://vip01.edgenovaaff.cc/#/register?code=WWiIvxL9',
   'https://vipmjj01.jlyvipaff.com/#/?code=Uc4Y2yl5',
   'https://gnt001.gntvipaff.cc/#/?code=MGibKzrz',
   'https://wudaogang.speedworldaff.com/#/register?code=HOJbbjuY',

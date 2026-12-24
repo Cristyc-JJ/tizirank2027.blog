@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
-import { BRANDS, RANKING_TABS, VERIFICATION_DATE, VERIFIED_PLANS_COUNT } from '../../data/brands';
+import { BRANDS, RANKING_TABS, VERIFICATION_DATE, VERIFIED_PLANS_COUNT, handleRegisterClick } from '../../data/brands';
 import { CLIENTS } from '../../data/clients';
 import { AI_TOOLS } from '../../data/aiTools';
 import DemandMatcher from './DemandMatcher.vue';
@@ -163,7 +163,7 @@ const homeFaqs = [
           </div>
         </div>
         <div class="champ-actions">
-          <a :href="champion.registerUrl" target="_blank" rel="nofollow sponsored noopener" class="dt-btn dt-btn-primary">
+          <a :href="champion.registerUrl" target="_blank" rel="nofollow sponsored noopener" class="dt-btn dt-btn-primary" @click="handleRegisterClick($event, champion)" @auxclick="handleRegisterClick($event, champion)">
             前往官方注册入口
           </a>
           <a :href="`/brands/${champion.slug}/`" class="dt-btn dt-btn-secondary">
@@ -224,7 +224,7 @@ const homeFaqs = [
           </div>
 
           <div class="hb-actions">
-            <a :href="b.registerUrl" target="_blank" rel="nofollow sponsored noopener" class="dt-btn dt-btn-primary dt-btn-sm">
+            <a :href="b.registerUrl" target="_blank" rel="nofollow sponsored noopener" class="dt-btn dt-btn-primary dt-btn-sm" @click="handleRegisterClick($event, b)" @auxclick="handleRegisterClick($event, b)">
               官方入口
             </a>
             <a :href="`/brands/${b.slug}/`" class="dt-btn dt-btn-ghost dt-btn-sm">

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
-import { BRANDS, VERIFICATION_DATE } from '../../data/brands';
+import { BRANDS, VERIFICATION_DATE, handleRegisterClick } from '../../data/brands';
 
 const statusFilter = ref<'all' | 'verified' | 'pending'>('all');
 
@@ -48,7 +48,7 @@ const list = computed(() => {
         </div>
         <div class="bc-actions">
           <a :href="`/brands/${brand.slug}/`" class="dt-btn dt-btn-secondary dt-btn-sm">查看独立档案</a>
-          <a :href="brand.registerUrl" target="_blank" rel="nofollow sponsored noopener" class="dt-btn dt-btn-primary dt-btn-sm">官方入口</a>
+          <a :href="brand.registerUrl" target="_blank" rel="nofollow sponsored noopener" class="dt-btn dt-btn-primary dt-btn-sm" @click="handleRegisterClick($event, brand)" @auxclick="handleRegisterClick($event, brand)">官方入口</a>
         </div>
       </article>
     </div>

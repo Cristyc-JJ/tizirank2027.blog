@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
-import { BRANDS } from '../../data/brands';
+import { BRANDS, handleRegisterClick } from '../../data/brands';
 
 const budget = ref<'any' | 'low' | 'mid'>('any');
 const cycle = ref<'any' | 'month' | 'year'>('any');
@@ -108,7 +108,7 @@ function reset() {
         <div class="match-desc">{{ item.shortTagline }}</div>
         <div class="match-actions">
           <a :href="`/brands/${item.slug}/`" class="dt-btn dt-btn-ghost dt-btn-sm">查看档案</a>
-          <a :href="item.registerUrl" target="_blank" rel="nofollow sponsored noopener" class="dt-btn dt-btn-primary dt-btn-sm">官方入口</a>
+          <a :href="item.registerUrl" target="_blank" rel="nofollow sponsored noopener" class="dt-btn dt-btn-primary dt-btn-sm" @click="handleRegisterClick($event, item)" @auxclick="handleRegisterClick($event, item)">官方入口</a>
         </div>
       </div>
     </div>

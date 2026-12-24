@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { getBrandBySlug, BRANDS } from '../../data/brands';
+import { getBrandBySlug, BRANDS, handleRegisterClick } from '../../data/brands';
 
 const props = defineProps<{ slug: string }>();
 const brand = computed(() => getBrandBySlug(props.slug));
@@ -27,7 +27,7 @@ const others = computed(() => BRANDS.filter((b) => b.slug !== props.slug).slice(
         </div>
       </div>
       <div class="dh-right">
-        <a :href="brand.registerUrl" target="_blank" rel="nofollow sponsored noopener" class="dt-btn dt-btn-primary">
+        <a :href="brand.registerUrl" target="_blank" rel="nofollow sponsored noopener" class="dt-btn dt-btn-primary" @click="handleRegisterClick($event, brand)" @auxclick="handleRegisterClick($event, brand)">
           前往官方注册入口
         </a>
         <a href="/ranking/" class="dt-btn dt-btn-secondary">返回2027梯子榜</a>
@@ -110,7 +110,7 @@ const others = computed(() => BRANDS.filter((b) => b.slug !== props.slug).slice(
         <h3>准备前往 {{ brand.name }} 官方页面核验？</h3>
         <p>原始注册地址保持不变，请以官方结账页面显示之实时套餐、周期与优惠条件为准。</p>
       </div>
-      <a :href="brand.registerUrl" target="_blank" rel="nofollow sponsored noopener" class="dt-btn dt-btn-primary">
+      <a :href="brand.registerUrl" target="_blank" rel="nofollow sponsored noopener" class="dt-btn dt-btn-primary" @click="handleRegisterClick($event, brand)" @auxclick="handleRegisterClick($event, brand)">
         直达官方注册入口
       </a>
     </section>

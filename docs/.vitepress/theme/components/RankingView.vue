@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
-import { BRANDS, RANKING_TABS, VERIFICATION_DATE } from '../../data/brands';
+import { BRANDS, RANKING_TABS, VERIFICATION_DATE, handleRegisterClick } from '../../data/brands';
 
 const activeTab = ref<string>('comprehensive');
 const query = ref('');
@@ -169,7 +169,7 @@ function deltaText(delta: number | null) {
         </div>
 
         <div class="rc-right">
-          <a :href="brand.registerUrl" target="_blank" rel="nofollow sponsored noopener" class="dt-btn dt-btn-primary dt-btn-sm">
+          <a :href="brand.registerUrl" target="_blank" rel="nofollow sponsored noopener" class="dt-btn dt-btn-primary dt-btn-sm" @click="handleRegisterClick($event, brand)" @auxclick="handleRegisterClick($event, brand)">
             官方注册入口
           </a>
           <a :href="`/brands/${brand.slug}/`" class="dt-btn dt-btn-secondary dt-btn-sm">

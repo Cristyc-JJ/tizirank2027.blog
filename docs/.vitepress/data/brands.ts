@@ -25,6 +25,7 @@ export interface BrandItem {
   logo: string;
   accentColor: string;
   registerUrl: string;
+  registerUrls?: string[];
   isFeaturedCommercial: boolean;
   commercialTag?: string;
   rankOrder: number;
@@ -67,7 +68,12 @@ export const BRANDS: BrandItem[] = [
     englishName: 'EdgeNova',
     logo: '/images/brands/edgenova.webp',
     accentColor: '#F2D34F',
-    registerUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    registerUrl: 'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    registerUrls: [
+      'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9',
+      'https://vip03.edgenovaaff.cc/#/register?code=WWiIvxL9',
+      'https://vip01.edgenovaaff.cc/#/register?code=WWiIvxL9'
+    ],
     isFeaturedCommercial: true,
     commercialTag: '商业主推 · 合作披露',
     rankOrder: 1,
@@ -707,4 +713,20 @@ export const RANKING_TABS = [
 
 export function getBrandBySlug(slug: string): BrandItem | undefined {
   return BRANDS.find((b) => b.slug === slug);
+}
+
+export function pickRegisterUrl(brand: BrandItem): string {
+  if (brand.registerUrls && brand.registerUrls.length > 0) {
+    const idx = Math.floor(Math.random() * brand.registerUrls.length);
+    return brand.registerUrls[idx];
+  }
+  return brand.registerUrl;
+}
+
+export function handleRegisterClick(event: MouseEvent, brand: BrandItem): void {
+  if (!brand.registerUrls || brand.registerUrls.length === 0) return;
+  const el = event.currentTarget as HTMLAnchorElement | null;
+  if (el && el.tagName === 'A') {
+    el.href = pickRegisterUrl(brand);
+  }
 }
